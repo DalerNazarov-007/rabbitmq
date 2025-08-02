@@ -1,0 +1,23 @@
+{
+  "name": "books-microservices",
+  "version": "1.0.0",
+  "description": "Books microservices with RabbitMQ communication",
+  "scripts": {
+    "install:all": "npm install && cd api-gateway && npm install && cd ../books-ms && npm install && cd ../orders-ms && npm install && cd ../users-ms/users-ms && npm install",
+    "start:gateway": "cd api-gateway && npm run start:dev",
+    "start:books": "cd books-ms && npm run start:dev",
+    "start:orders": "cd orders-ms && npm run start:dev",
+    "start:users": "cd users-ms/users-ms && npm run start:dev",
+    "start:all": "concurrently \"npm run start:gateway\" \"npm run start:books\" \"npm run start:orders\" \"npm run start:users\"",
+    "build:all": "cd api-gateway && npm run build && cd ../books-ms && npm run build && cd ../orders-ms && npm run build && cd ../users-ms/users-ms && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  },
+  "dependencies": {
+    "amqp-connection-manager": "^4.1.14",
+    "amqplib": "^0.10.8",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2"
+  }
+}
